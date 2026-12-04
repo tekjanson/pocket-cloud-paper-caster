@@ -1,0 +1,17 @@
+{
+  "name": "paper-caster",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Interactive E-Paper Screen Studio — Live House Widgets, Sticky Notes, Photo Caster, Sketchpad & Auto-Rotating Playlists for LILYGO T5 4.7 S3",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/verify.test.js"
+  },
+  "dependencies": {},
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tekjanson/pocket-cloud-paper-caster.git"
+  }
+}

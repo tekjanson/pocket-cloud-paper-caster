@@ -1,0 +1,34 @@
+{
+  "name": "paper-caster",
+  "displayName": "Paper Caster",
+  "version": "1.0.0",
+  "description": "Interactive E-Paper Screen Studio — Live House Widgets, Sticky Notes, Photo Caster, Sketchpad & Auto-Rotating Playlists for LILYGO T5 4.7 S3",
+  "port": 4000,
+  "basePath": "/paper-caster",
+  "routePrefix": "/paper-caster",
+  "hostname": "paper-caster.local",
+  "healthPath": "/paper-caster/api/health",
+  "entry": "server.js",
+  "sharedLibs": [
+    "event-bus",
+    "app-kit",
+    "ui-kit"
+  ],
+  "defaultRole": "web",
+  "icon": "PC",
+  "color": "#10b981",
+  "defaultEnv": {
+    "PORT": "4000",
+    "BASE_PATH": "/paper-caster",
+    "NODE_ENV": "production",
+    "EPAPER_HOST": "pocket-epaper.local",
+    "EPAPER_FALLBACK_IP": "",
+    "CAD_STUDIO_URL": "http://127.0.0.1:3500",
+    "CLUSTER_AGENT_URL": "http://127.0.0.1:8080",
+    "HOME_HUB_URL": "http://127.0.0.1:3100/home-hub",
+    "MQTT_HOST": "127.0.0.1",
+    "MQTT_FALLBACK_HOST": "",
+    "MQTT_PORT": "1883",
+    "TIMEZONE": "UTC"
+  }
+}

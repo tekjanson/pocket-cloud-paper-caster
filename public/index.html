@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#050811" />
+  <title>Paper Caster · Pocket Cloud</title>
+  <link rel="stylesheet" href="./shared-ui/tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="app-bar">
+    <div class="app-brand">
+      <span class="app-badge">PC</span>
+      <div>
+        <h1>Paper Caster</h1>
+        <p class="app-sub">House E-Paper Screen Studio · LILYGO T5 4.7" S3 (960×540)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div id="devicePill" class="pc-pill">Connecting…</div>
+      <button type="button" id="btnQuickCast" class="pc-btn pc-btn-primary">Cast to Screen</button>
+      <button type="button" id="btnSaveScene" class="pc-btn">Save Scene</button>
+      <button type="button" id="btnBuiltinDash" class="pc-btn">Built-in Dashboard</button>
+      <a class="pc-btn" href="/">Pocket Cloud ↗</a>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="pc-card stage-card">
+      <div class="stage-head">
+        <div>
+          <h2>E-Paper Live Canvas (960 × 540)</h2>
+          <p id="castStatus" class="stage-meta">Ready to create and cast to pocket-epaper.local</p>
+        </div>
+        <div class="stage-controls">
+          <div class="field-inline">
+            <label for="selDither">Dither</label>
+            <select id="selDither">
+              <option value="gray16">16-Level Grayscale</option>
+              <option value="floyd">Floyd-Steinberg Photo</option>
+              <option value="atkinson">Atkinson Retro</option>
+              <option value="bw">Crisp High-Contrast B&amp;W</option>
+            </select>
+          </div>
+          <label class="chk-label" for="chkInvert">
+            <input type="checkbox" id="chkInvert" />
+            Invert
+          </label>
+          <label class="chk-label" for="chkFullClear">
+            <input type="checkbox" id="chkFullClear" checked />
+            Full Clear
+          </label>
+        </div>
+      </div>
+
+      <div class="epaper-bezel">
+        <canvas id="epdCanvas" width="960" height="540" aria-label="E-Paper Preview and Sketchpad Canvas"></canvas>
+      </div>
+    </section>
+
+    <nav class="tab-bar" aria-label="Paper Caster Modes">
+      <button type="button" class="tab-btn active" data-tab="widgets">Live House Board</button>
+      <button type="button" class="tab-btn" data-tab="note">Sticky Note &amp; Poster</button>
+      <button type="button" class="tab-btn" data-tab="photo">Photo &amp; Generative Art</button>
+      <button type="button" class="tab-btn" data-tab="sketch">Sketchpad</button>
+      <button type="button" class="tab-btn" data-tab="gallery">Gallery &amp; Playlist</button>
+    </nav>
+
+    <!-- Tab 1: Live House Board -->
+    <section id="tab-widgets" class="pc-card tab-panel active">
+      <div class="panel-grid">
+        <div class="field">
+          <label for="selPreset">Live Board Layout</label>
+          <select id="selPreset">
+            <option value="split-board">Split Live Board (3D Printer + House + Note)</option>
+            <option value="clock-weather">Big Editorial Clock &amp; Weather</option>
+            <option value="printer-focus">3D Printer Live Monitor</option>
+            <option value="house-status">Smart Home &amp; Cluster Tiles</option>
+            <option value="sticky-note">Full-Screen House Note</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="selWidgetRefresh">Auto-Refresh Interval</label>
+          <select id="selWidgetRefresh">
+            <option value="60">Every 1 min</option>
+            <option value="120" selected>Every 2 min</option>
+            <option value="300">Every 5 min</option>
+            <option value="900">Every 15 min</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inpWidgetNoteTitle">Pinned Note Title (Optional)</label>
+          <input id="inpWidgetNoteTitle" type="text" placeholder="e.g. HOUSE REMINDER" maxlength="32" />
+        </div>
+        <div class="field">
+          <label for="inpWidgetNoteBody">Pinned Note Message (Optional)</label>
+          <input id="inpWidgetNoteBody" type="text" placeholder="e.g. Trash pickup tomorrow morning!" maxlength="80" />
+        </div>
+      </div>
+
+      <div class="panel-row">
+        <label class="chk-label" for="chkAutoPrintTakeover">
+          <input type="checkbox" id="chkAutoPrintTakeover" checked />
+          Auto-Takeover screen with 3D Print Monitor whenever the 3D printer is printing
+        </label>
+        <div class="btn-row">
+          <button type="button" id="btnPreviewWidget" class="pc-btn">Refresh Preview</button>
+          <button type="button" id="btnCastWidgetAuto" class="pc-btn pc-btn-primary">Cast &amp; Enable Auto-Update</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Sticky Note & Poster -->
+    <section id="tab-note" class="pc-card tab-panel">
+      <div class="panel-grid">
+        <div class="field">
+          <label for="selNoteStyle">Poster Style</label>
+          <select id="selNoteStyle">
+            <option value="newspaper">Newspaper Headline</option>
+            <option value="bold">Bold Dark Poster</option>
+            <option value="minimal">Minimal Clean Card</option>
+            <option value="terminal">Retro Terminal</option>
+            <option value="bubble">Comic Speech Bubble</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rngNoteSize">Text Size (<span id="lblNoteSize">52</span> px)</label>
+          <input id="rngNoteSize" type="range" min="26" max="92" value="52" />
+        </div>
+        <div class="field">
+          <label for="inpNoteHeadline">Headline</label>
+          <input id="inpNoteHeadline" type="text" value="HELLO HOUSE!" maxlength="48" />
+        </div>
+        <div class="field">
+          <label for="inpNoteFooter">Footer / Signature</label>
+          <input id="inpNoteFooter" type="text" value="Pocket Cloud · Living Room Screen" maxlength="64" />
+        </div>
+      </div>
+      <div class="field field-wide">
+        <label for="txtNoteBody">Body Message</label>
+        <textarea id="txtNoteBody" rows="3">Tap Cast to Screen to update the e-paper instantly from anywhere in the house.</textarea>
+      </div>
+      <div class="panel-row">
+        <div class="btn-row">
+          <button type="button" class="pc-btn note-tpl" data-title="DINNER READY!" data-body="Come eat while it's hot!" data-note-theme="bold">Dinner Ready</button>
+          <button type="button" class="pc-btn note-tpl" data-title="ON A CALL" data-body="Please knock softly — recording or meeting in progress." data-note-theme="newspaper">On a Call</button>
+          <button type="button" class="pc-btn note-tpl" data-title="WELCOME HOME" data-body="Have an awesome evening!" data-note-theme="bubble">Welcome Home</button>
+          <button type="button" class="pc-btn note-tpl" data-title="TRASH NIGHT" data-body="Roll bins to the curb tonight." data-note-theme="minimal">Trash Night</button>
+        </div>
+        <button type="button" id="btnCastNote" class="pc-btn pc-btn-primary">Cast Poster Now</button>
+      </div>
+    </section>
+
+    <!-- Tab 3: Photo & Generative Art -->
+    <section id="tab-photo" class="pc-card tab-panel">
+      <div class="panel-grid">
+        <div class="field">
+          <label for="inpPhotoFile">Upload Photo or Graphic</label>
+          <input id="inpPhotoFile" type="file" accept="image/*" />
+        </div>
+        <div class="field">
+          <label for="selPhotoFit">Crop / Fit Mode</label>
+          <select id="selPhotoFit">
+            <option value="cover">Fill Screen (Cover)</option>
+            <option value="contain">Fit Whole Image (Contain)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rngBrightness">Brightness (<span id="lblBrightness">0</span>)</label>
+          <input id="rngBrightness" type="range" min="-80" max="80" value="0" />
+        </div>
+        <div class="field">
+          <label for="rngContrast">Contrast (<span id="lblContrast">15</span>%)</label>
+          <input id="rngContrast" type="range" min="-50" max="100" value="15" />
+        </div>
+      </div>
+      <div class="field field-wide">
+        <label for="inpPhotoCaption">Optional Bottom Polaroid Caption</label>
+        <input id="inpPhotoCaption" type="text" placeholder="Leave blank for borderless full-screen image" maxlength="64" />
+      </div>
+      <div class="panel-row">
+        <div class="btn-row">
+          <button type="button" class="pc-btn art-preset" data-art="lcars">LCARS Starfleet</button>
+          <button type="button" class="pc-btn art-preset" data-art="retro">Retro Handheld</button>
+          <button type="button" class="pc-btn art-preset" data-art="opart">Op-Art Wave</button>
+          <button type="button" class="pc-btn art-preset" data-art="quote">Daily Quote</button>
+        </div>
+        <button type="button" id="btnCastPhoto" class="pc-btn pc-btn-primary">Cast Image</button>
+      </div>
+    </section>
+
+    <!-- Tab 4: Sketchpad -->
+    <section id="tab-sketch" class="pc-card tab-panel">
+      <div class="panel-row">
+        <div class="btn-row">
+          <button type="button" class="pc-btn sketch-tool active" data-tool="pen">Pen</button>
+          <button type="button" class="pc-btn sketch-tool" data-tool="eraser">Eraser</button>
+          <button type="button" class="pc-btn sketch-tool" data-tool="rect">Rectangle</button>
+          <button type="button" class="pc-btn sketch-tool" data-tool="line">Line</button>
+        </div>
+        <div class="field-inline">
+          <label for="selInkShade">Shade</label>
+          <select id="selInkShade">
+            <option value="0">Solid Black</option>
+            <option value="85">Dark Gray</option>
+            <option value="170">Light Gray</option>
+            <option value="255">White</option>
+          </select>
+        </div>
+        <div class="field-inline">
+          <label for="rngBrush">Size (<span id="lblBrush">8</span>px)</label>
+          <input id="rngBrush" type="range" min="2" max="42" value="8" />
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btnSketchUndo" class="pc-btn">Undo</button>
+          <button type="button" id="btnSketchClear" class="pc-btn">Blank Paper</button>
+          <button type="button" id="btnCastSketch" class="pc-btn pc-btn-primary">Cast Drawing</button>
+        </div>
+      </div>
+      <div class="panel-row stamp-row">
+        <div class="field field-grow">
+          <label for="inpStampText">Stamp Text onto Sketch (Click canvas or Stamp Center)</label>
+          <input id="inpStampText" type="text" placeholder="Type text to stamp onto your drawing…" maxlength="48" />
+        </div>
+        <button type="button" id="btnStampCenter" class="pc-btn">Stamp Text</button>
+      </div>
+    </section>
+
+    <!-- Tab 5: Gallery & Playlist -->
+    <section id="tab-gallery" class="pc-card tab-panel">
+      <div class="playlist-bar">
+        <div class="panel-grid">
+          <div class="field">
+            <label for="chkPlaylistEnabled">Auto-Rotating House Playlist</label>
+            <label class="chk-label" for="chkPlaylistEnabled">
+              <input type="checkbox" id="chkPlaylistEnabled" />
+              Rotate saved scenes automatically
+            </label>
+          </div>
+          <div class="field">
+            <label for="selPlaylistInterval">Rotation Cadence</label>
+            <select id="selPlaylistInterval">
+              <option value="60">Every 1 min</option>
+              <option value="300" selected>Every 5 min</option>
+              <option value="900">Every 15 min</option>
+              <option value="1800">Every 30 min</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inpDeviceHost">Target E-Paper Host / IP</label>
+            <input id="inpDeviceHost" type="text" value="pocket-epaper.local" />
+          </div>
+          <div class="field">
+            <label for="chkPlaylistPrintTakeover">Print Override</label>
+            <label class="chk-label" for="chkPlaylistPrintTakeover">
+              <input type="checkbox" id="chkPlaylistPrintTakeover" checked />
+              Pause rotation to show active 3D print
+            </label>
+          </div>
+        </div>
+        <div id="playlistChips" class="playlist-chips"></div>
+        <div class="btn-row">
+          <button type="button" id="btnSavePlaylist" class="pc-btn pc-btn-primary">Apply Playlist Settings</button>
+        </div>
+      </div>
+
+      <h3 class="gallery-heading">Saved Scenes</h3>
+      <div id="sceneGrid" class="scene-grid"></div>
+    </section>
+  </main>
+
+  <script src="./shared-ui/dom.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
